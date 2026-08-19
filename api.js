@@ -38,5 +38,12 @@ api.patch('/people', async (req, res) => {
     res.send(data.rows)
 })
 
+api.delete('/people/:id', async (req, res) => {
+    const id = parseInt(req.params.id)
+    const data = await db.query(`DELETE FROM person WHERE person_id = $1`, [id])
+    const data2 = await db.query('SELECT * FROM person')
+    res.send(data2.rows)
+})
+
 
 module.exports = api;
